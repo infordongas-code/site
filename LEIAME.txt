@@ -1,0 +1,35 @@
+SISTEMA DE ELETIVAS ESCOLARES
+=============================
+
+COMO USAR
+1. Extraia o ZIP e abra o arquivo index.html no navegador (Chrome, Edge, Firefox).
+2. Alunos: aba "Inscrição" -> "Inscrever-se" -> informar nome e turma.
+3. Professores: aba "Área do professor". Senha inicial: professor123
+   (troque em "Configurações e backup").
+
+O QUE O PROFESSOR PODE FAZER
+- Criar, editar e excluir eletivas (nome, professor, dia, horário, sala, vagas, descrição).
+- Ver a lista de inscritos, remover alunos e exportar CSV (abre no Excel).
+- Permitir (ou não) que o aluno se inscreva em mais de uma eletiva.
+- Baixar e restaurar backup dos dados (JSON).
+
+REGRAS DE INSCRIÇÃO
+- Não permite inscrição quando as vagas acabam.
+- Não permite inscrição repetida (mesmo nome + turma).
+- Por padrão, 1 eletiva por aluno.
+
+IMPORTANTE
+Os dados ficam salvos no navegador do computador onde o sistema é aberto
+(localStorage). Para que vários alunos usem de aparelhos diferentes e vejam as
+mesmas vagas, é preciso hospedar com um servidor/banco de dados.
+A senha do professor é uma proteção simples, não segurança real.
+
+ARQUIVOS
+- index.html  -> estrutura da página
+- style.css   -> aparência
+- app.js      -> funcionamento (lógica)
+
+POSSÍVEIS ALTERAÇÕES
+- Dias da semana: variável DIAS no início do app.js.
+- Cores: variáveis no início do style.css (:root).
+- Senha inicial: constante DEFAULT_PASS no app.js.

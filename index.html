@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eletivas Escolares</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">📚 Eletivas Escolares</div>
+  <nav>
+    <button class="tab active" data-view="aluno">Inscrição</button>
+    <button class="tab" data-view="prof">Área do professor</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ===================== ÁREA DO ALUNO ===================== -->
+  <section id="view-aluno" class="view">
+    <h1>Escolha sua eletiva</h1>
+    <p class="muted">Clique em “Inscrever-se”, informe seu nome e sua turma e confirme.</p>
+
+    <div id="lista-eletivas" class="cards"></div>
+
+    <details class="box">
+      <summary>Quero cancelar minha inscrição</summary>
+      <form id="form-cancelar" class="form-inline" autocomplete="off">
+        <label>Nome completo
+          <input type="text" id="cancel-nome" required maxlength="80">
+        </label>
+        <label>Turma
+          <input type="text" id="cancel-turma" required maxlength="20" placeholder="Ex.: 2º A">
+        </label>
+        <button type="submit" class="btn danger">Cancelar inscrição</button>
+      </form>
+    </details>
+  </section>
+
+  <!-- ===================== ÁREA DO PROFESSOR ===================== -->
+  <section id="view-prof" class="view hidden">
+
+    <div id="login-box" class="box narrow">
+      <h1>Área do professor</h1>
+      <form id="form-login">
+        <label>Senha
+          <input type="password" id="login-senha" required autocomplete="current-password">
+        </label>
+        <button type="submit" class="btn primary">Entrar</button>
+        <p class="muted small">Senha inicial: <strong>professor123</strong> (altere depois de entrar).</p>
+      </form>
+    </div>
+
+    <div id="painel" class="hidden">
+      <div class="painel-head">
+        <h1>Gerenciar eletivas</h1>
+        <div class="actions">
+          <button class="btn primary" id="btn-nova">+ Nova eletiva</button>
+          <button class="btn" id="btn-sair">Sair</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="tabela">
+          <thead>
+            <tr>
+              <th>Eletiva</th>
+              <th>Professor(a)</th>
+              <th>Dia / Horário</th>
+              <th>Sala</th>
+              <th>Vagas</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <details class="box">
+        <summary>Configurações e backup</summary>
+        <label class="check">
+          <input type="checkbox" id="cfg-multi">
+          Permitir que o mesmo aluno se inscreva em mais de uma eletiva
+        </label>
+
+        <form id="form-senha" class="form-inline" autocomplete="off">
+          <label>Nova senha
+            <input type="password" id="nova-senha" minlength="4" required>
+          </label>
+          <button type="submit" class="btn">Alterar senha</button>
+        </form>
+
+        <div class="actions">
+          <button class="btn" id="btn-backup">⬇ Baixar backup (JSON)</button>
+          <label class="btn file-btn">⬆ Restaurar backup
+            <input type="file" id="file-restore" accept="application/json" hidden>
+          </label>
+        </div>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== MODAIS ===================== -->
+
+<dialog id="dlg-inscricao">
+  <form id="form-inscricao" autocomplete="off">
+    <h2>Inscrição</h2>
+    <p id="insc-titulo" class="muted"></p>
+    <label>Nome completo
+      <input type="text" id="insc-nome" required maxlength="80">
+    </label>
+    <label>Turma
+      <input type="text" id="insc-turma" required maxlength="20" placeholder="Ex.: 2º A">
+    </label>
+    <div class="actions end">
+      <button type="button" class="btn" data-close>Voltar</button>
+      <button type="submit" class="btn primary">Confirmar inscrição</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-eletiva">
+  <form id="form-eletiva" autocomplete="off">
+    <h2 id="eletiva-titulo">Nova eletiva</h2>
+    <input type="hidden" id="el-id">
+    <label>Nome da eletiva
+      <input type="text" id="el-nome" required maxlength="80">
+    </label>
+    <label>Professor(a) responsável
+      <input type="text" id="el-prof" required maxlength="80">
+    </label>
+    <label>Descrição
+      <textarea id="el-desc" rows="3" maxlength="400"></textarea>
+    </label>
+    <div class="grid2">
+      <label>Dia da semana
+        <select id="el-dia" required></select>
+      </label>
+      <label>Horário
+        <input type="text" id="el-hora" required maxlength="20" placeholder="14:00 - 15:30">
+      </label>
+      <label>Sala / Local
+        <input type="text" id="el-sala" maxlength="40">
+      </label>
+      <label>Número de vagas
+        <input type="number" id="el-vagas" required min="1" max="500" value="20">
+      </label>
+    </div>
+    <div class="actions end">
+      <button type="button" class="btn" data-close>Cancelar</button>
+      <button type="submit" class="btn primary">Salvar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-inscritos" class="wide">
+  <h2 id="inscritos-titulo">Inscritos</h2>
+  <div class="table-wrap">
+    <table id="tabela-inscritos">
+      <thead>
+        <tr><th>#</th><th>Nome</th><th>Turma</th><th>Data</th><th></th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div class="actions end">
+    <button class="btn" id="btn-csv">⬇ Exportar CSV</button>
+    <button class="btn primary" data-close>Fechar</button>
+  </div>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
